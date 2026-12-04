@@ -4,9 +4,10 @@ class Board:
         self.board = [[0 for _ in range(self.cols)] for _ in range(self.rows)]
 
     def display_board(self): # a method to display the board status
-        print(" ".join(str(num) for num in range(self.cols)))
+        print(" | ".join(str(num) for num in range(self.cols)))
+        print("--------------------------")
         for row in self.board:
-            after_join=" ".join(str(elem) for elem in row)
+            after_join=" | ".join(str(elem) for elem in row)
             print(after_join)
 
     def get_valid_moves(self): # a method that return a list of valid moves
@@ -26,7 +27,7 @@ class Board:
                     self.board[row][col]=player
                     return True
 
-    def check_winner(self,player):
+    def check_winner(self,player): #return true if win
         for col in range(self.cols):    #Check four consecutive pieces vertically
             for row in range(self.rows-3):      
                 if self.board[row][col]==player and self.board[row+1][col]==player and self.board[row+2][col]==player and self.board[row+3][col]==player:
@@ -49,16 +50,10 @@ class Board:
 
         return False
 
-    def is_draw(self):
+    def is_draw(self): #return true if draw
         if self.get_valid_moves()==[]: #check if there is no more moves to do -> draw
             return True
         
         return False
 
-
-
-#=======================================
-# i did not implement the AI vs human yet
-
-        
-
+       
