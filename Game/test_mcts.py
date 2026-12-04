@@ -1,22 +1,10 @@
 from board import Board
+from utils import random_game
 import copy
 import random
 import time
 
 b = Board()
-def random_game(b,current):
- while True:
-    move = random.choice(b.get_valid_moves())
-    b.make_move(move,current)
-    #b.display_board()
-    if b.check_winner(current):
-        return current
-    elif b.is_draw():
-        return 0
-    if current == 1:
-        current = 2
-    else:
-        current = 1
 
 def best_move(b,player,simulations):
     Score_of_col ={}
@@ -92,14 +80,14 @@ def run_games(Agent1 , Agent2 , Num_of_games):
                  Draws += 1 
             Sum_Time+=elapsed
     return Agent1_wins, Agent2_wins, Draws, Sum_Time/Num_of_games
-pairs = [
-    ("100 vs 1000", mcts_100, mcts_1000),
-    ("100 vs 2000", mcts_100, mcts_2000),
-    ("1000 vs 2000", mcts_1000, mcts_2000)
-]
-for name, agent_a, agent_b in pairs:
-    a1, a2, a3 ,d = run_games(agent_a, agent_b, 10)
-    print(name + ":", a1, a2, a3, d)
-    print("--------------------")
-
+#pairs = [
+ #   ("100 vs 1000", mcts_100, mcts_1000),
+  #  ("100 vs 2000", mcts_100, mcts_2000),
+   # ("1000 vs 2000", mcts_1000, mcts_2000)
+#]
+#for name, agent_a, agent_b in pairs:
+ #   a1, a2, a3 ,d = run_games(agent_a, agent_b, 10)
+  #  print(name + ":", a1, a2, a3, d)
+   # print("--------------------")
+print(best_move(Board(), 1, 100))
 
