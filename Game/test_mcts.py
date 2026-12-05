@@ -1,12 +1,8 @@
 from board import Board
 from utils import random_game
-import alphabeta
-from alphabeta import choose_best_move
-from mcts_tree import mcts_search
-import copy , random , time
-from agents import ab_2, ab_6, ab_10, tree_100, tree_1000, tree_2000
+import copy , time
+from agents import ab_2, ab_6, ab_10,tree_1000
 
-b = Board()
 
 def best_move(b,player,simulations):
     Score_of_col ={}
@@ -27,7 +23,6 @@ def best_move(b,player,simulations):
            if result_game == player:
                win +=1
          Score_of_col[col] = win
-         win =0
     best_col = max(Score_of_col, key=Score_of_col.get)
     return best_col
 
@@ -85,6 +80,5 @@ if __name__ == "__main__":
     for name, agent_a, agent_b in pairs_c:                
         a1, a2, d, t = run_games(agent_a, agent_b, 10)      
         print(name + ":", a1, a2, d, t)
-        with open("results_c.txt", "a") as f:            
-            f.write(name + ": " + str(a1) + " " + str(a2) + " " + str(d) + " " + str(t) + "\n")
+        
 

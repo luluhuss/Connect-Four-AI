@@ -1,7 +1,5 @@
 from board import Board
-from mcts_tree import mcts_search
-from alphabeta import choose_best_move
-from agents import ab_2, ab_6, ab_10, tree_100, tree_1000, tree_2000
+
 
 def watch_game(Agent1, Agent2):
     game = Board()

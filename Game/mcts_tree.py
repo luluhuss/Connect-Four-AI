@@ -1,8 +1,7 @@
-from board import Board
 from utils import random_game
-import math , time , copy
+import math , copy
 class Node:
-    C= 1.41
+    C= 1.41  # exploration constant (UCB1)
     def __init__(self, b, parent=None, move=None, player_move=None):
         self.parent = parent
         self.children = []
@@ -12,17 +11,18 @@ class Node:
         self.board = b
         self.move = move
         self.player_move = player_move
-
+    # 1. Selection
     def select_child(self):
         return max(self.children, key=lambda c: (c.wins / c.visits) + self.C * math.sqrt(math.log(self.visits) / c.visits))
-    
-    def expend(self):
+    # 2. Expansion
+    def expand(self):
         move = self.untried_moves.pop()
         new_board = copy.deepcopy(self.board)
         new_board.make_move(move, 3-self.player_move)
         child_node = Node(new_board, parent=self, move=move, player_move=3 - self.player_move)
         self.children.append(child_node)
         return child_node
+    # 3. Simulation
     def simulate(self):
         if self.board.check_winner(self.player_move):
             return self.player_move
@@ -31,6 +31,7 @@ class Node:
         copy_board = copy.deepcopy(self.board)
         result = random_game(copy_board, 3 - self.player_move)
         return result
+    # 4. Backpropagation
     def backpropagate(self, result):
         node = self
         while node is not None:
@@ -45,14 +46,8 @@ def mcts_search(board,player,simulation):
       while not node.untried_moves and node.children:
           node = node.select_child()
       if node.untried_moves and not node.board.check_winner(node.player_move) and not node.board.is_draw():
-          node = node.expend()
+          node = node.expand()
       result = node.simulate()
       node.backpropagate(result)
    return max(root.children, key=lambda c: c.visits).move
-def tree_100(b, player):
-    return mcts_search(b, player, 100)
-def tree_2000(b, player):
-    return mcts_search(b, player, 2000)
-def tree_1000(b, player):
-    return mcts_search(b, player, 1000)
 
