@@ -13,6 +13,7 @@ def watch_game(Agent1, Agent2):
             col = Agent2(game, current)
         game.make_move(col, current)
         print("Player", current, "played column", col)
+        print()
         game.display_board()
         print()
         if game.check_winner(current):
@@ -22,4 +23,3 @@ def watch_game(Agent1, Agent2):
             print("\033[97m" + "Draw" + "\033[0m")
             break
         current = 1 if current == 2 else 2
-watch_game(ab_6, tree_1000)

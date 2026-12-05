@@ -32,11 +32,11 @@ def play_game():
 
 
             if board.check_winner(current_player):            #check winner
-                print("HUMAN WINS :) !")
+                print("\033[92m" + "HUMAN WINS :) !" + "\033[0m")
                 break
 
             if board.is_draw():                               #check draw
-                print("GAME OVER ! Its a Draw.")
+                print("\033[97m" + "GAME OVER ! Its a Draw." + "\033[0m")
                 break
 
             current_player=2  #AIs turn 
@@ -54,11 +54,11 @@ def play_game():
             print("                                     ")
 
             if board.check_winner(current_player):            #check winner
-                print("AI WINS :) !")
+                print("\033[92m" + "AI WINS :) !" + "\033[0m")
                 break
 
             if board.is_draw():                               #check draw
-                print("GAME OVER ! Its a Draw.")
+                print("\033[97m" + "GAME OVER ! Its a Draw." + "\033[0m")
                 break
 
             current_player=1

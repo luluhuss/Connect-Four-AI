@@ -4,6 +4,7 @@ import alphabeta
 from alphabeta import choose_best_move
 from mcts_tree import mcts_search
 import copy , random , time
+from agents import ab_2, ab_6, ab_10, tree_100, tree_1000, tree_2000
 
 b = Board()
 
@@ -30,22 +31,8 @@ def best_move(b,player,simulations):
     best_col = max(Score_of_col, key=Score_of_col.get)
     return best_col
 
-def mcts_100(b, player):
-    return best_move(b, player, 100)
-def mcts_1000(b, player):
-    return best_move(b, player, 1000)
-def mcts_2000(b, player):
-    return best_move(b, player, 2000)
-def tree_100(b, player):
-    return mcts_search(b, player, 100)
-def tree_2000(b, player):
-    return mcts_search(b, player, 2000)
-def tree_1000(b, player):
-    return mcts_search(b, player, 1000)
 
-
-
-def play_game(Agent1, Agent2):
+def play_game_ai(Agent1, Agent2):
     game = Board()
     current = 1
     move =0
@@ -70,7 +57,7 @@ def run_games(Agent1 , Agent2 , Num_of_games):
     Sum_Time=0
     for i in range(Num_of_games):
         if(i%2==0):
-            winner, moves, elapsed = play_game(Agent1, Agent2)
+            winner, moves, elapsed = play_game_ai(Agent1, Agent2)
             if winner == 1:
                 Agent1_wins += 1    
             if winner == 2:
@@ -79,7 +66,7 @@ def run_games(Agent1 , Agent2 , Num_of_games):
                  Draws += 1 
             Sum_Time+=elapsed
         else:
-            winner, moves, elapsed = play_game(Agent2, Agent1)
+            winner, moves, elapsed = play_game_ai(Agent2, Agent1)
             if winner == 2:
                  Agent1_wins += 1                  
             if winner == 1:
@@ -88,21 +75,16 @@ def run_games(Agent1 , Agent2 , Num_of_games):
                  Draws += 1 
             Sum_Time+=elapsed
     return Agent1_wins, Agent2_wins, Draws, Sum_Time/Num_of_games
-def ab_6(b, player):
-    return choose_best_move(b, 6, player)[0]
-def ab_2(b, player):
-    return choose_best_move(b, 2, player)[0]
-def ab_10(b, player):
-    return choose_best_move(b, 10, player)[0]
-pairs_c = [                                                # <<< 3: القائمة الجديدة
+
+if __name__ == "__main__":
+    pairs_c = [
     ("AB 2 vs Tree 1000", ab_2, tree_1000),
     ("AB 6 vs Tree 1000", ab_6, tree_1000),
     ("AB 10 vs Tree 1000", ab_10, tree_1000),
 ]
-if __name__ == "__main__":
-    for name, agent_a, agent_b in pairs_c:                 # <<< 1: pairs_c بدل pairs
-        a1, a2, d, t = run_games(agent_a, agent_b, 10)      # جربي 2 أول، وبعدين 10
+    for name, agent_a, agent_b in pairs_c:                
+        a1, a2, d, t = run_games(agent_a, agent_b, 10)      
         print(name + ":", a1, a2, d, t)
-        with open("results_c.txt", "a") as f:              # <<< 2: results_c
+        with open("results_c.txt", "a") as f:            
             f.write(name + ": " + str(a1) + " " + str(a2) + " " + str(d) + " " + str(t) + "\n")
 
