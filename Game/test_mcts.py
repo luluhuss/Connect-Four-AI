@@ -1,8 +1,9 @@
 from board import Board
 from utils import random_game
-import copy
-import random
-import time
+import alphabeta
+from alphabeta import choose_best_move
+from mcts_tree import mcts_search
+import copy , random , time
 
 b = Board()
 
@@ -35,6 +36,13 @@ def mcts_1000(b, player):
     return best_move(b, player, 1000)
 def mcts_2000(b, player):
     return best_move(b, player, 2000)
+def tree_100(b, player):
+    return mcts_search(b, player, 100)
+def tree_2000(b, player):
+    return mcts_search(b, player, 2000)
+def tree_1000(b, player):
+    return mcts_search(b, player, 1000)
+
 
 
 def play_game(Agent1, Agent2):
@@ -80,14 +88,21 @@ def run_games(Agent1 , Agent2 , Num_of_games):
                  Draws += 1 
             Sum_Time+=elapsed
     return Agent1_wins, Agent2_wins, Draws, Sum_Time/Num_of_games
-#pairs = [
- #   ("100 vs 1000", mcts_100, mcts_1000),
-  #  ("100 vs 2000", mcts_100, mcts_2000),
-   # ("1000 vs 2000", mcts_1000, mcts_2000)
-#]
-#for name, agent_a, agent_b in pairs:
- #   a1, a2, a3 ,d = run_games(agent_a, agent_b, 10)
-  #  print(name + ":", a1, a2, a3, d)
-   # print("--------------------")
-print(best_move(Board(), 1, 100))
+def ab_6(b, player):
+    return choose_best_move(b, 6, player)[0]
+def ab_2(b, player):
+    return choose_best_move(b, 2, player)[0]
+def ab_10(b, player):
+    return choose_best_move(b, 10, player)[0]
+pairs_c = [                                                # <<< 3: القائمة الجديدة
+    ("AB 2 vs Tree 1000", ab_2, tree_1000),
+    ("AB 6 vs Tree 1000", ab_6, tree_1000),
+    ("AB 10 vs Tree 1000", ab_10, tree_1000),
+]
+if __name__ == "__main__":
+    for name, agent_a, agent_b in pairs_c:                 # <<< 1: pairs_c بدل pairs
+        a1, a2, d, t = run_games(agent_a, agent_b, 10)      # جربي 2 أول، وبعدين 10
+        print(name + ":", a1, a2, d, t)
+        with open("results_c.txt", "a") as f:              # <<< 2: results_c
+            f.write(name + ": " + str(a1) + " " + str(a2) + " " + str(d) + " " + str(t) + "\n")
 

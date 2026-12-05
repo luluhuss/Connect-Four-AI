@@ -1,7 +1,6 @@
 from board import Board
 from utils import random_game
-import math
-import copy
+import math , time , copy
 class Node:
     C= 1.41
     def __init__(self, b, parent=None, move=None, player_move=None):
@@ -39,8 +38,21 @@ class Node:
             if result == node.player_move:
                 node.wins += 1
             node = node.parent
-root = Node(Board(), None, None, 2)
-child = root.expend()
-result = child.simulate()
-child.backpropagate(result)
-print(result, child.visits, child.wins, root.visits, root.wins)
+def mcts_search(board,player,simulation):
+   root = Node(copy.deepcopy(board), None, None, 3 - player)
+   for _ in range(simulation):
+      node = root 
+      while not node.untried_moves and node.children:
+          node = node.select_child()
+      if node.untried_moves and not node.board.check_winner(node.player_move) and not node.board.is_draw():
+          node = node.expend()
+      result = node.simulate()
+      node.backpropagate(result)
+   return max(root.children, key=lambda c: c.visits).move
+def tree_100(b, player):
+    return mcts_search(b, player, 100)
+def tree_2000(b, player):
+    return mcts_search(b, player, 2000)
+def tree_1000(b, player):
+    return mcts_search(b, player, 1000)
+
