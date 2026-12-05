@@ -1,7 +1,7 @@
 from board import Board
 from utils import random_game
 import copy , time
-from agents import ab_2, ab_6, ab_10,tree_1000
+from agents import ab_2, ab_6, ab_10,tree_1000 , tree_2000
 
 
 def best_move(b,player,simulations):
@@ -73,9 +73,10 @@ def run_games(Agent1 , Agent2 , Num_of_games):
 
 if __name__ == "__main__":
     pairs_c = [
-    ("AB 2 vs Tree 1000", ab_2, tree_1000),
-    ("AB 6 vs Tree 1000", ab_6, tree_1000),
-    ("AB 10 vs Tree 1000", ab_10, tree_1000),
+  
+    ("AB 2 vs Tree 2000", ab_2, tree_2000),
+    ("AB 6 vs Tree 2000", ab_6, tree_2000),
+    ("AB 10 vs Tree 2000", ab_10, tree_2000),
 ]
     for name, agent_a, agent_b in pairs_c:                
         a1, a2, d, t = run_games(agent_a, agent_b, 10)      
