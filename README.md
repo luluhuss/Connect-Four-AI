@@ -48,4 +48,4 @@ The project implements two AI approaches:
 The purpose of this project is to explore and compare Artificial Intelligence search algorithms through a classic strategy game.
 
 ## Repository
-[Connect Four AI – GitHub](https://github.com/luluhuss/Connect-Four-AI)
+[Connect Four AI – GitHub](https://github.com/luluhuss/Connect-Four-AI.git)
