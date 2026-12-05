@@ -1,4 +1,5 @@
 from board import Board
+from alphabeta import choose_best_move
 def get_human_move(board):
     valid_moves=board.get_valid_moves()
     print("Available columns:", valid_moves)
@@ -17,14 +18,20 @@ def get_human_move(board):
 
 def play_game():
     board=Board()
+    depth=int(input("Please enter the depth (2 , 6 , 10): "))      
 
-    current_player=1
+    current_player=1  #initialy human starts
     while True:
-        if current_player==1:
+        if current_player==1:  #humans turn
             human_move=get_human_move(board)                 
             board.make_move(human_move,current_player)        #human move
             board.display_board()                             #display board after the move
-            if board.check_winner(current_player)==True:      #check winner
+            print("                                     ")                           #display board after the move
+            print("                                     ")                           #display board after the move
+
+
+
+            if board.check_winner(current_player):            #check winner
                 print("HUMAN WINS :) !")
                 break
 
@@ -32,18 +39,36 @@ def play_game():
                 print("GAME OVER ! Its a Draw.")
                 break
 
-            current_player=2                                  #change player 
+            current_player=2  #AIs turn 
+
+        else:
+            best_column, best_score = choose_best_move(board,depth, current_player)
+
+            if best_column is None:
+                print("No available moves for the AI!")
+                break
+
+            board.make_move(best_column,current_player)       #AI move
+            board.display_board()
+            print("                                     ")
+            print("                                     ")
+
+            if board.check_winner(current_player):            #check winner
+                print("AI WINS :) !")
+                break
+
+            if board.is_draw():                               #check draw
+                print("GAME OVER ! Its a Draw.")
+                break
+
+            current_player=1
+
 
   
-#didnt implementthe AI making move yet==========================
 
 
 if __name__ == "__main__": #-----------------to start game directly
     play_game()
 #------------------------------------------------------------------
 
-
-b = Board()
-move = get_human_move(b)
-print("Returned move:", move)
-b.display_board()
+      
