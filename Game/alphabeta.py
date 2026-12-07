@@ -27,12 +27,11 @@ for r in range(3, ROWS):
 def opponent(player):
     return RED if player == YELLOW else YELLOW
 
-#Order legal moves centre first: [3, 2, 4, 1, 5, 0, 6]
+#Order legal moves center first: [3, 2, 4, 1, 5, 0, 6]
 def order_moves(valid_moves):
     return sorted(valid_moves, key=lambda col: abs(col - 3))
 
 #Place a piece in column and return the row it landed on.
-#Bypasses Board.make_move safe only because that method has no side effects beyond setting board.board[row][col].
 def fast_make_move(board, col, player):
     for row in range(board.rows - 1, -1, -1):
         if board.board[row][col] == 0:
@@ -40,11 +39,11 @@ def fast_make_move(board, col, player):
             return row
     return -1
 
-#Remove the piece at (row, col). O(1)
+#Remove the piece at (row, col)
 def fast_undo_move(board, col, row):
     board.board[row][col] = 0
 
-#Return True if placing player at (row, col) created 4 in a row. Only the last placed piece can create a new win, so we check just the four lines passing through that cell.
+#Return True making a move at (row, col) created 4 tokens in a row. Only the last placed piece can create a new win, so we check just the four lines passing through that cell.
 def check_win_from_move(board, row, col, player):
     grid = board.board
     directions = [(0, 1), (1, 0), (1, 1), (-1, 1)]  # horiz, vert, diag \, diag /
@@ -67,14 +66,13 @@ def check_win_from_move(board, row, col, player):
             return True
     return False
 
-#Heuristic score from Yellow's (MAX's) perspective.
-# Scores the 69 four cell windows with exponential weights and adds
-# a small centre column bonus called only on non terminal positions
+#Heuristic score from Yellow's perspective.
+# Scores the 69 four cell windows with exponential weights and adds a small center column bonus called only on non terminal positions
 def evaluate_board(board):
     score = 0
     grid = board.board
 
-    # Centre column bonus (column 3 participates in the most winning lines)
+    # Center column bonus column 3 participates in the most winning lines
     for row in range(board.rows):
         if grid[row][3] == YELLOW:
             score += 3
@@ -117,7 +115,7 @@ def alphabeta(board, depth, player, alpha, beta, last_move=None):
     global NODES
     NODES += 1
 
-    # 1. Did the previous move win? check before anything else
+    # check if someone won
     if last_move is not None:
         last_row, last_col, last_player = last_move
         if check_win_from_move(board, last_row, last_col, last_player):
@@ -126,15 +124,15 @@ def alphabeta(board, depth, player, alpha, beta, last_move=None):
 
     valid_moves = order_moves(board.get_valid_moves())
 
-    # 2. Full board --> draw
+    # check if the board if full then draw
     if not valid_moves:
         return 0
 
-    # 3. Horizon --> heuristic
+    # Horizon reached return heuristic
     if depth <= 0:
         return evaluate_board(board)
 
-    # 4. MAX node (Yellow)
+    # MAX node (Yellow)
     if player == YELLOW:
         best_score = -float("inf")
         for col in valid_moves:
@@ -150,7 +148,7 @@ def alphabeta(board, depth, player, alpha, beta, last_move=None):
                 break
         return best_score
 
-    # 5. MIN node (Red)
+    # MIN node (Red)
     else:
         best_score = float("inf")
         for col in valid_moves:
@@ -169,8 +167,6 @@ def alphabeta(board, depth, player, alpha, beta, last_move=None):
 #Return (best_column, best_score) for player using Alpha-Beta.
 #Returns (None, 0) if the board is full or already terminal
 def choose_best_move(board, depth, player):
-    """Return (best_column, best_score) for `player` using Alpha-Beta.
-    Returns (None, 0) if the board is full or already terminal."""
     global NODES
     NODES = 0
 
@@ -190,8 +186,7 @@ def choose_best_move(board, depth, player):
         best_score = -float("inf")
         for col in valid_moves:
             row = fast_make_move(board, col, player)
-            # Instant-win shortcut: a win at the root is the fastest possible
-            # win, so no other move can beat it — return immediately.
+            # win shortcut a win at the root is the fastest possible win so return immediately
             if check_win_from_move(board, row, col, player):
                 fast_undo_move(board, col, row)
                 return col, WIN_SCORE + depth
